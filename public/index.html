@@ -8,11 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script>try { var t = localStorage.getItem('tl:theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
   <div class="app">
     <aside class="left">
       <section class="panel title-card">
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Đổi nền sáng / tối"></button>
         <div class="eyebrow big" id="eyebrow" data-edit="eyebrow" title="Bấm để sửa">TIER LIST NHẠC</div>
         <h1 id="title" data-edit="title" title="Bấm để sửa">NGỌT &amp; THẮNG</h1>
         <p class="desc" id="desc" data-edit="description" title="Bấm để sửa"></p>

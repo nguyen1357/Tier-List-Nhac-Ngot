@@ -62,7 +62,7 @@ Mẹo: kéo bài trên bảng để đổi hạng, chuột phải vào bài đ�
 **Chọn bài để nghe:** bấm đúp vào khung đĩa (hoặc phím `L`) để mở danh sách tất cả bài như playlist; bấm bài nào là bài đó lên khung ngay, bài đang nghe (nếu có) trở về bộ bài.
 **Menu nhạc (nút ♫, phím `F`):** bỏ tick album hoặc bài không muốn xếp lượt này, ví dụ chỉ xếp 2 album.
 
-Phím tắt: `Space` rút bài khi khung trống, phát / dừng nghe thử khi đang có bài · `N` rút bài · `S` bật/tắt ngẫu nhiên · `1`–`5` xếp hạng · `X` bỏ bài · `Z` hoàn tác · `O` mở Apple Music · `T` vote · `L` chọn bài xếp trước · `M` menu.
+Phím tắt: `Space` rút bài khi khung trống, phát / dừng nghe thử khi đang có bài · `N` rút bài · `S` bật/tắt ngẫu nhiên · `1`–`5` xếp hạng · `X` bỏ bài · `Z` hoàn tác · `O` mở Apple Music · `T` vote · `L` chọn bài xếp trước · `D` nền sáng / tối · `M` menu.
 
 ## Danh sách bài
 

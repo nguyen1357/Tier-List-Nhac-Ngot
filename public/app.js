@@ -693,7 +693,7 @@ function renderStage() {
   const facts = [
     m.album && m.album !== 'Single' ? `Album ${m.albumShort}` : 'Single',
     m.year,
-    m.track ? `Bài ${m.track}${m.trackCount ? `/${m.trackCount}` : ''}` : null,
+    m.track && m.album && m.album !== 'Single' ? `Bài ${m.track}${m.trackCount ? `/${m.trackCount}` : ''}` : null,
   ].filter(Boolean).join(' · ');
   st.replaceChildren(h('div', { class: 'reveal', draggable: 'true', dataset: { id } },
     h('div', { class: 'reveal-top' },
@@ -936,7 +936,7 @@ function openRules() {
   ];
   const keys = [
     ['Space', 'Rút bài · phát / dừng nghe thử'], ['N', 'Rút bài'], [`1 – ${LIST.tiers.length}`, 'Xếp vào hạng'], ['X', 'Bỏ bài'], ['Z', 'Hoàn tác'],
-    ['O', 'Mở Apple Music'], ['S', 'Bật/tắt ngẫu nhiên'], ['L', 'Chọn bài để nghe'], ['F', 'Menu nhạc'], ['M', 'Menu'],
+    ['O', 'Mở Apple Music'], ['S', 'Bật/tắt ngẫu nhiên'], ['L', 'Chọn bài để nghe'], ['F', 'Menu nhạc'], ['D', 'Nền sáng / tối'], ['M', 'Menu'],
   ];
   openModal('Cách chơi', h('div', { class: 'rules' },
     h('ol', { class: 'steps' }, steps.map(([icon, text]) => h('li', {}, h('span', { class: 'step-icon' }, icon), text))),
@@ -965,6 +965,7 @@ function openMenu() {
     item('📜 Nhật ký', `${S.events.length} thao tác`, openLog),
     item('🎨 Sửa tiêu đề & hạng', 'Tên, màu, thêm hoặc xoá hạng', () => openLabelEditor()),
     item('✏️ Đổi tên lần xếp', S.name, renameSession),
+    item(currentTheme() === 'dark' ? '☀️ Nền sáng' : '🌙 Nền tối', 'Đổi giao diện sáng / tối (D)', () => { toggleTheme(); closeModal(); }),
     item(`🍎 Mở bài bằng: ${openMode().label}`, 'Bấm để đổi', cycleOpenMode),
     LIST.songs.some((s) => s.guest) && item(`🤝 Bài kết hợp: ${LIST.excludeGuests ? 'không tính' : 'đang tính'}`, 'Bấm để đổi', toggleGuests),
     missing ? item('🔄 Cập nhật Apple Music', `${missing} bài thiếu thông tin`, syncAllApple) : null,
@@ -1620,6 +1621,7 @@ document.addEventListener('keydown', (e) => {
     case 'e': e.preventDefault(); openLabelEditor(); break;
     case 'l': openPlaylist(); break;
     case 'f': openMusicMenu(); break;
+    case 'd': toggleTheme(); break;
     case 's': setDrawMode(S.drawMode === 'album' ? 'random' : 'album'); break;
     case 'n': draw(e.shiftKey); break;
     default:
@@ -1647,6 +1649,29 @@ $('.draw-card').addEventListener('click', (e) => {
   if (actions[act]) actions[act]();
 });
 $('#session-name').addEventListener('click', renameSession);
+
+/* ---------------- nền sáng / tối ---------------- */
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+function currentTheme() {
+  const t = store.get('tl:theme');
+  return t === 'dark' || t === 'light' ? t : (systemDark.matches ? 'dark' : 'light');
+}
+function applyTheme() {
+  const t = store.get('tl:theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+  const dark = currentTheme() === 'dark';
+  const b = $('#theme-btn');
+  b.innerHTML = dark ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  b.title = dark ? 'Chuyển sang nền sáng (D)' : 'Chuyển sang nền tối (D)';
+}
+function toggleTheme() {
+  store.set('tl:theme', currentTheme() === 'dark' ? 'light' : 'dark');
+  applyTheme();
+}
+systemDark.addEventListener('change', applyTheme);
+$('#theme-btn').addEventListener('click', toggleTheme);
+applyTheme();
 
 /* ---------------- boot ---------------- */
 (async function init() {
